@@ -32,7 +32,7 @@ public class MySecurityConfig {
 	@Bean
 	SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 		http.httpBasic(Customizer.withDefaults());
-		http.authorizeHttpRequests(authorize -> authorize.requestMatchers("/hello").authenticated());
+		http.authorizeHttpRequests(authorize -> authorize.requestMatchers("/hello","/bye").authenticated());
 		http.addFilterBefore(new MySecurityFilter(),BasicAuthenticationFilter.class);
 		return http.build();
 
